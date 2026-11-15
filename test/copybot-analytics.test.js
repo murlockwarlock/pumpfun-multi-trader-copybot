@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { EventEmitter } from "node:events";
-import { analyzeShadow, auditObserverRun, buildFunnel, buildReport, screenCachedCandidates, sizeStudySnapshot } from "../scripts/copybot-analytics.mjs";
+import { analyzeShadow, auditObserverRun, buildFunnel, buildReport, filterNewShadowTrades, screenCachedCandidates, sizeStudySnapshot } from "../scripts/copybot-analytics.mjs";
 import { createSupervisor } from "../scripts/next-copy-supervisor.mjs";
 
 const t = iso => Date.parse(iso);
@@ -25,6 +25,19 @@ test("shadow report separates old sniper PnL from the last 24 hours and detects 
   assert.equal(report.last24h.trades, 1);
   assert.equal(report.repeatedHistoricalSnapshot, true);
   assert.equal(report.duplicates.length, 0);
+});
+
+test("shadow monitor never recounts historical closes without a new run id", () => {
+  const rows = [
+    { type: "SHADOW_SELL", at: "2026-11-04T15:09:15.442Z", sourceName: "sniper_7ufmve", targetSignature: "old", pnlSol: -0.003328151 },
+    { type: "SHADOW_SELL", at: "2026-11-15T08:00:00.000Z", sourceName: "sniper_7ufmve", targetSignature: "new", pnlSol: 0.001, runId: "run-new" },
+    { type: "SHADOW_SELL", at: "2026-11-15T08:00:01.000Z", sourceName: "sniper_7ufmve", targetSignature: "new", pnlSol: 0.001, runId: "run-new" }
+  ];
+  assert.deepEqual(filterNewShadowTrades(rows, { since: "2026-11-15T00:00:00.000Z", runId: "run-new" }), [{
+    at: "2026-11-15T08:00:00.000Z", runId: "run-new", sourceName: "sniper_7ufmve", sourceSignature: "new", mint: null, pnlSol: 0.001
+  }]);
+  assert.equal(filterNewShadowTrades(rows, { since: "2026-11-15T00:00:00.000Z" }).length, 0);
+  assert.equal(analyzeShadow(rows, { serviceStart: t("2026-11-15T00:00:00.000Z"), now: t("2026-11-15T09:00:00.000Z") }).newTrades.status, "UNKNOWN_NO_RUN_ID");
 });
 
 test("funnel keeps finalized evidence, loss reasons, gaps and latency percentiles separate", () => {

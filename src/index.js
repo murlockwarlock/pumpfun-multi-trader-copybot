@@ -86,6 +86,8 @@ const websocketChannels = [
   .map((channel) => ({
     ...channel,
     reconnectAttempt: 0,
+    reconnectTimer: null,
+    stableTimer: null,
     connected: false,
     subscriptions: 0,
     socket: null
@@ -751,23 +753,32 @@ function publishWsCoverage(channel) {
 
 function scheduleReconnect(channel, close = {}) {
   if (stopped) return;
+  if (channel.reconnectTimer) return;
   channel.connected = false;
   channel.subscriptions = 0;
   channel.socket = null;
   channel.targetSubscriptions = {};
+  clearTimeout(channel.stableTimer);
+  channel.stableTimer = null;
   publishWsCoverage(channel);
   if(launchWorker) {
     log("launch_follow_warning",{reason:"ws_channel_lost",channel:channel.name});
     launchWorker.post({kind:"ws_error",channel:channel.name,code:close.code??null,clean:close.wasClean??null});
     if(!websocketChannels.some(c=>c.targetSubscriptions?.[LAUNCH_TARGET])) launchWorker.post({kind:"gap",reason:"ws_unavailable",startMs:Date.now()});
   }
-  const delayMs = Math.min(30_000, 1_000 * 2 ** channel.reconnectAttempt++);
+  // Keep a provider that immediately aborts the handshake from becoming a
+  // reconnect storm. The counter is reset only after a stable, fully
+  // subscribed connection (not merely after `open`).
+  const delayMs = Math.min(120_000, 1_000 * 2 ** channel.reconnectAttempt++);
   log("websocket_closed", { websocketSource: channel.name, reconnectInMs: delayMs, code:close.code??null,
     clean:close.wasClean??null, reason:(close.reason??"").replace(/(?:https?|wss?):\/\/\S+/g,"[endpoint]").slice(0,160),
     connectionAgeMs:channel.openedAtMs?Date.now()-channel.openedAtMs:null,
     lastPongAgeMs:channel.lastPongAtMs?Date.now()-channel.lastPongAtMs:null });
-  const timer = setTimeout(() => connect(channel), delayMs);
-  timer.unref();
+  channel.reconnectTimer = setTimeout(() => {
+    channel.reconnectTimer = null;
+    connect(channel);
+  }, delayMs);
+  channel.reconnectTimer.unref();
 }
 
 function connect(channel) {
@@ -775,7 +786,8 @@ function connect(channel) {
   let ws;
   const requestTargets = new Map();
   const subscriptionTargets = new Map();
-  let pingTimer, pongTimeout, pendingPing, subscriptionTimeout;
+  if (channel.socket && [WebSocket.OPEN, WebSocket.CONNECTING].includes(channel.socket.readyState)) return;
+  let pingTimer, pongTimeout, pendingPing, subscriptionTimeout, handshakeTimeout;
   try {
     ws = new WebSocket(channel.url);
     channel.socket = ws;
@@ -785,14 +797,21 @@ function connect(channel) {
     return;
   }
 
+  handshakeTimeout = setTimeout(() => {
+    log("websocket_handshake_timeout", { websocketSource: channel.name, timeoutMs: 10_000 });
+    ws.terminate();
+  }, 10_000);
+  handshakeTimeout.unref();
+
   ws.addEventListener("open", () => {
-    channel.reconnectAttempt = 0;
+    clearTimeout(handshakeTimeout);
     channel.connected = true;
     channel.subscriptions = 0;
     channel.targetSubscriptions = {};
     channel.openedAtMs = Date.now();
     channel.lastPongAtMs = null;
     publishWsCoverage(channel);
+    log("websocket_open", { websocketSource: channel.name, reconnectAttempt: channel.reconnectAttempt });
     subscriptionTimeout=setTimeout(()=>{
       log("websocket_subscribe_timeout",{websocketSource:channel.name,subscriptions:channel.subscriptions});
       ws.terminate();
@@ -846,7 +865,17 @@ function connect(channel) {
     if (requestedTarget && payload.result) {
       subscriptionTargets.set(payload.result, requestedTarget);
       channel.subscriptions = subscriptionTargets.size;
-      if(channel.subscriptions===targetRuntimes.length)clearTimeout(subscriptionTimeout);
+      if(channel.subscriptions===targetRuntimes.length) {
+        clearTimeout(subscriptionTimeout);
+        log("websocket_subscriptions_ready", { websocketSource: channel.name, subscriptions: channel.subscriptions });
+        clearTimeout(channel.stableTimer);
+        channel.stableTimer = setTimeout(() => {
+          channel.reconnectAttempt = 0;
+          channel.stableTimer = null;
+          log("websocket_stable", { websocketSource: channel.name, stableMs: 60_000 });
+        }, 60_000);
+        channel.stableTimer.unref();
+      }
       channel.targetSubscriptions[requestedTarget.wallet]={id:payload.result,atMs:observedAtMs,name:requestedTarget.name};
       publishWsCoverage(channel);
       log("subscribed", {
@@ -889,11 +918,20 @@ function connect(channel) {
     channel.lastPongAtMs=Date.now();
     log("websocket_heartbeat",{websocketSource:channel.name,rttMs:channel.lastPongAtMs-sentAt});
   });
-  ws.addEventListener("error", () => ws.terminate());
+  ws.addEventListener("error", event => {
+    log("websocket_error", {
+      websocketSource: channel.name,
+      message: event?.error?.message ?? event?.message ?? null
+    });
+    ws.terminate();
+  });
   ws.addEventListener("close", event => {
+    clearTimeout(handshakeTimeout);
     clearInterval(pingTimer);
     clearTimeout(pongTimeout);
     clearTimeout(subscriptionTimeout);
+    clearTimeout(channel.stableTimer);
+    channel.stableTimer = null;
     if(channel.socket===ws)scheduleReconnect(channel,event);
   });
 }

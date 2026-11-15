@@ -176,7 +176,39 @@ function sourceKey(row) {
   return "unknown_source";
 }
 
-export function analyzeShadow(rows, { now = Date.now(), windowMs = DAY_MS, serviceStart = null, oldSnapshot = null } = {}) {
+function shadowSignature(row) {
+  return row.targetSignature ?? row.entrySignature ?? row.signature ?? null;
+}
+
+export function filterNewShadowTrades(rows, { since = null, until = null, runId = null, sourceName = null } = {}) {
+  if (runId == null) return [];
+  const lower = since == null ? -Infinity : (Number.isFinite(since) ? since : Date.parse(since));
+  const upper = until == null ? Infinity : (Number.isFinite(until) ? until : Date.parse(until));
+  const candidates = rows.filter(row => {
+    if (row.type !== "SHADOW_SELL" || !Number.isFinite(Number(row.pnlSol))) return false;
+    const at = eventTime(row);
+    if (!Number.isFinite(at) || at < lower || at > upper) return false;
+    if (sourceName && sourceKey(row) !== sourceName) return false;
+    if (runId != null && (row.runId ?? row.run) !== runId) return false;
+    return Boolean(shadowSignature(row) && (row.runId ?? row.run));
+  });
+  const seen = new Set();
+  return candidates.filter(row => {
+    const key = `${row.runId ?? row.run}:${sourceKey(row)}:${shadowSignature(row)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).map(row => ({
+    at: row.at ?? new Date(eventTime(row)).toISOString(),
+    runId: row.runId ?? row.run,
+    sourceName: sourceKey(row),
+    sourceSignature: shadowSignature(row),
+    mint: row.mint ?? null,
+    pnlSol: Number(row.pnlSol)
+  }));
+}
+
+export function analyzeShadow(rows, { now = Date.now(), windowMs = DAY_MS, serviceStart = null, runId = null, oldSnapshot = null } = {}) {
   const sells = rows.filter(r => r.type === "SHADOW_SELL" && Number.isFinite(Number(r.pnlSol)));
   const groups = new Map();
   for (const row of sells) {
@@ -197,11 +229,16 @@ export function analyzeShadow(rows, { now = Date.now(), windowMs = DAY_MS, servi
   for (const row of unique) (bySource[sourceKey(row)] ??= []).push(row);
   for (const known of ["sniper_7ufmve", "sniper_launch_follow", "ordinary_copy_shadow", "independent_prospective_observer"]) bySource[known] ??= [];
   const last24 = unique.filter(row => eventTime(row) >= now - windowMs && eventTime(row) <= now);
-  const current = serviceStart == null ? null : unique.filter(row => eventTime(row) >= serviceStart && eventTime(row) <= now);
+  const current = serviceStart == null ? null : unique.filter(row => eventTime(row) >= serviceStart && eventTime(row) <= now && (runId == null || (row.runId ?? row.run) === runId));
+  const newTrades = serviceStart == null ? { status: "UNKNOWN_NO_SERVICE_START", trades: [] } : {
+    status: runId == null ? "UNKNOWN_NO_RUN_ID" : "OK",
+    trades: filterNewShadowTrades(rows, { since: serviceStart, until: now, runId })
+  };
   const sniperNet = summarize(bySource.sniper_7ufmve ?? [], "sniper_7ufmve").netSol;
   const repeated = oldSnapshot && Number.isFinite(oldSnapshot.net) && sniperNet !== null && Math.abs(Number(oldSnapshot.net) - sniperNet) < 1e-12;
   return { allTime: summarize(unique, "allTime"), last24h: summarize(last24, "last24h"),
     currentService: serviceStart == null ? { status: "UNKNOWN", reason: "shadow journal has no service-start/run-id marker" } : summarize(current, "currentService"),
+    newTrades,
     bySource: Object.fromEntries(Object.entries(bySource).map(([key, list]) => [key, summarize(list, key)])),
     duplicates: [...groups.entries()].filter(([, list]) => list.length > 1).map(([key, list]) => ({ key, count: list.length, signatures: list.map(r => r.targetSignature ?? r.signature) })),
     repeatedHistoricalSnapshot: Boolean(repeated),

@@ -1,5 +1,7 @@
 # Observer run audit (read-only)
 
+The final closure and current 15 Nov server read-only result are in [observer-run-15915ccb-final.md](observer-run-15915ccb-final.md).
+
 This audit covers the existing `work/next-copy/combined.jsonl` only. The source journal was not rewritten, truncated, restarted, or appended to.
 
 ## Immutable evidence
