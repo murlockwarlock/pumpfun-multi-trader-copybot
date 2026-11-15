@@ -21,7 +21,7 @@ The numbers below use the immutable `run:wallet:signature` key, finalized source
 
 | Wallet | Signals | Eligible BUY | Timely BUY quote | 10s pairs / net SOL | 30s pairs / net SOL | 120s pairs / net SOL | Target SELL pairs / net SOL | Classification |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| `sssssv2…` | 3,882 | 2,219 | 426 | 312 / -0.166259567 | 279 / -0.141714313 | 324 / -0.162533088 | 172 / -0.066486556 | **INVALID coverage / UNPROVEN profitability** |
+| `sssssv2…` | 3,882 | 2,206 | 423 | 312 / -0.166259567 | 279 / -0.141714313 | 324 / -0.162533088 | 172 / -0.066486556 | **INVALID coverage / UNPROVEN profitability** |
 | `DGma4…` | 104 | 47 | 17 | 15 / -0.007503393 | 15 / -0.007778010 | 17 / -0.008915459 | 0 / UNKNOWN | **INVALID coverage / UNPROVEN profitability** |
 | `Kaaox` (`3j5c4a…`) | 0 | 0 | 0 | 0 / UNKNOWN | 0 / UNKNOWN | 0 / UNKNOWN | 0 / UNKNOWN | **UNPROVEN_NO_OBSERVATIONS** |
 
