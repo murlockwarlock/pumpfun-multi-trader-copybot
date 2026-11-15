@@ -31,6 +31,8 @@ All modelled numbers exclude the many UNKNOWN signals caused by gaps, verificati
 
 Evidence: [server-ws-diagnostic-2026-11-15.json](evidence/server-ws-diagnostic-2026-11-15.json). The current service was not restarted.
 
+The endpoint-level probe and finalized-check limitation are documented in [ws-primary-fallback-diagnostic-2026-11-15.md](ws-primary-fallback-diagnostic-2026-11-15.md).
+
 - systemd: `active`; `STOP_LIVE`: present; `LIVE_TRADER_WALLETS`: `none`; live submitted/unknown/buy/sell/close: all `0`.
 - In the last 24h, primary had **2,880** unclean `1006` closes; health `wsErrors` moved from **1,061 to 3,939** (+2,878), proving the counter is cumulative, not a 24-hour gauge. The old “3,823” number was therefore a lifetime/service counter at that earlier read, not a one-day total.
 - Primary had `connectionAgeMs=0`, no close reason, no heartbeat timeout, no subscription timeout and no subscription error. This proves an abort before an open/pong/ACK, but not whether the provider or an upstream network path caused it; the exact provider-side root cause is **UNKNOWN** without provider logs.

@@ -129,4 +129,6 @@ test("request budget refuses writes, fanout overflow and retries after 429",asyn
   await assert.rejects(rpc("url",options("getAccountInfo")),/429/);
   time=2000;await assert.rejects(rpc("url",options("getAccountInfo")),/budget/);assert.equal(count,2);
   time=31000;await rpc("url",options("getAccountInfo"));assert.equal(count,3);
+  assert.equal(rpc.stats().endpointRequests.unknown, 3);
+  assert.equal(rpc.stats().endpointRateLimited.unknown, 1);
 });

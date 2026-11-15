@@ -33,3 +33,33 @@ test("diagnostics do not call an idle target a proven data loss", () => {
   assert.equal(report.diagnosis.noMessagesCouldBeInactivity, true);
   assert.equal(report.health.dataGapCount.last, 0);
 });
+
+test("coverage reconstructs the pre-window state and does not turn unknown into downtime", () => {
+  const events = [
+    row("2026-11-15T00:00:00Z", "health", {
+      websocketChannels: [{ name: "fallback", connected: true, subscriptions: 3 }],
+      launchFollow: { wsErrors: 1, dataGapCount: 0, rpc: { errors: 0 } }, targetHealth: []
+    }),
+    row("2026-11-15T00:00:10Z", "subscribed", { websocketSource: "fallback", sourceName: "candidate_4rt" }),
+    row("2026-11-15T00:00:11Z", "subscribed", { websocketSource: "fallback", sourceName: "sniper_7ufmve" }),
+    row("2026-11-15T00:00:12Z", "subscribed", { websocketSource: "fallback", sourceName: "kaaox" })
+  ];
+  const report = summarizeWebsocketEvents(events, { from: "2026-11-15T00:00:05Z", to: "2026-11-15T00:00:15Z" });
+  assert.equal(report.coverage.fallback.stateAtStart.connected, true);
+  assert.equal(report.coverage.fallback.stateAtStart.targetsKnown, false);
+  assert.equal(report.coverage.fallback.unknownMs, 5_000);
+  assert.equal(report.coverage.fallback.fullMs, 3_000);
+  assert.equal(report.coverage.fallback.downtimeMs, 0);
+  assert.equal(report.diagnosis.fallbackHasThreeSubscriptions, true);
+});
+
+test("health subscription count alone cannot claim full fallback coverage", () => {
+  const report = summarizeWebsocketEvents([row("2026-11-15T00:00:00Z", "health", {
+    websocketChannels: [{ name: "fallback", connected: true, subscriptions: 3 }],
+    launchFollow: { wsErrors: 1, dataGapCount: 0, rpc: { errors: 0 } }, targetHealth: []
+  })], { from: "2026-11-15T00:00:00Z", to: "2026-11-15T00:01:00Z" });
+  assert.equal(report.coverage.fallback.fullMs, 0);
+  assert.equal(report.coverage.fallback.unknownMs, 60_000);
+  assert.equal(report.coverage.fallback.fullCoverageProven, false);
+  assert.equal(report.diagnosis.fallbackHasThreeSubscriptions, false);
+});

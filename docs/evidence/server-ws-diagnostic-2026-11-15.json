@@ -1,17 +1,16 @@
 {
   "window": {
-    "from": "2026-11-14T08:44:02.056Z",
-    "to": "2026-11-15T08:43:47.355Z",
-    "durationMs": 86385299,
-    "parsedRows": 9789,
-    "rows": 9789
+    "from": "2026-11-14T09:18:23.877Z",
+    "to": "2026-11-15T09:18:19.680Z",
+    "durationMs": 86395803,
+    "parsedRows": 9785,
+    "rows": 9785
   },
   "events": {
+    "health": 1440,
     "launch_follow_warning": 2887,
     "websocket_closed": 2880,
     "websocket_heartbeat": 1918,
-    "health": 1440,
-    "backfill_ok": 101,
     "subscribing": 3,
     "subscribed": 9,
     "target_trade": 146,
@@ -20,6 +19,7 @@
     "fast_shadow_probe_failed": 16,
     "shadow_result": 146,
     "fast_signal_verified": 44,
+    "backfill_ok": 97,
     "unsupported_trade_route": 3,
     "fast_shadow_probe": 5,
     "live_daily_risk_reset": 1
@@ -52,8 +52,8 @@
         "p95": 0,
         "p99": 0
       },
-      "firstAt": 1794645847297,
-      "lastAt": 1794732227355
+      "firstAt": 1794647919703,
+      "lastAt": 1794734299680
     },
     "fallback": {
       "count": 3,
@@ -95,8 +95,8 @@
         "p95": 17,
         "p99": 30
       },
-      "firstAt": 1794645852792,
-      "lastAt": 1794732201740
+      "firstAt": 1794647922817,
+      "lastAt": 1794734271760
     }
   },
   "subscriptions": {
@@ -121,51 +121,6 @@
     }
   },
   "backfill": [
-    {
-      "at": "2026-11-14T09:11:12.924Z",
-      "sourceName": "kaaox",
-      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
-      "signaturesFound": 2,
-      "signaturesProcessed": 0,
-      "signaturesQuarantined": 0,
-      "cursor": "2ZHYNNwFJGYbFgfgAYxaCpCd3MGbBVUa6K4PWPPMPb7uA1SBG1e7vikiJ23Ww3SaxDggDKAzYzvUiRKPYs7RuvKZ"
-    },
-    {
-      "at": "2026-11-14T09:11:57.916Z",
-      "sourceName": "kaaox",
-      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
-      "signaturesFound": 1,
-      "signaturesProcessed": 0,
-      "signaturesQuarantined": 0,
-      "cursor": "dDvw7wFUokKw77voxn2stwFh63MWvmq7yEewwV3tuNNJHs6QpfbhvtkKDBk6oXyVdnbiWvZChE3BQTMHGqFw6wD"
-    },
-    {
-      "at": "2026-11-14T09:12:57.923Z",
-      "sourceName": "kaaox",
-      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
-      "signaturesFound": 1,
-      "signaturesProcessed": 0,
-      "signaturesQuarantined": 0,
-      "cursor": "5obqPQJwbPYLL6UbJEQ9v9yD6ms5JQMVD9vGwwW2CUbjGo78s9p9kwxQikKnGv9uw68suaJzFJeNwkR6DCMgQdb1"
-    },
-    {
-      "at": "2026-11-14T09:14:12.930Z",
-      "sourceName": "kaaox",
-      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
-      "signaturesFound": 2,
-      "signaturesProcessed": 0,
-      "signaturesQuarantined": 0,
-      "cursor": "4GWiMwJHQefQg2mBKxw9TkCvJMDSBzkcakFHS38CcDRbTxshoQoaPFGPsCDBSdRWHku1trHjW6k2kjCpBAznhV1n"
-    },
-    {
-      "at": "2026-11-14T09:14:57.926Z",
-      "sourceName": "kaaox",
-      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
-      "signaturesFound": 1,
-      "signaturesProcessed": 0,
-      "signaturesQuarantined": 0,
-      "cursor": "4ZQUgkSz6tKcEQjVsXeDkx3ZEtSZCTuBQCJ1tac3htd5wzXpAm7FtXWDUkCiSejvHMAjyZZpZ9b2oGueWT4mrfwt"
-    },
     {
       "at": "2026-11-14T11:11:43.172Z",
       "sourceName": "kaaox",
@@ -1029,43 +984,76 @@
       "signaturesProcessed": 0,
       "signaturesQuarantined": 0,
       "cursor": "3QxfCVTN9y9enmjtXiB24xv5bN3g73ZApYCfrZ1Vxoja5qHg4rSs3JdTV58SjYPHrmngi5CpTZdxDP2Xyt7DoZzh"
+    },
+    {
+      "at": "2026-11-15T09:17:16.353Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2AzTGQbiv1EgCi7qwBv3vXqifa7BHtvP3RhWd8sGpH8jw86767P1ciHb2aZRcDqSAne8YzFDBVSLF24VzmvBqrG4"
     }
   ],
   "coverage": {
     "primary": {
-      "coveredMs": 0,
+      "fullMs": 0,
       "partialMs": 0,
-      "unavailableMs": 86380058,
+      "downtimeMs": 86391962,
+      "unknownMs": 0,
       "targetMs": {},
-      "targetCountAtEnd": 0
+      "targetCountAtEnd": 0,
+      "fullCoverageProven": false,
+      "stateAtStart": {
+        "connected": null,
+        "targetsKnown": false,
+        "targetCount": 0
+      },
+      "stateAtEnd": {
+        "connected": false,
+        "targetsKnown": true,
+        "targetCount": 0
+      }
     },
     "fallback": {
-      "coveredMs": 81699105,
+      "fullMs": 83771430,
       "partialMs": 0,
-      "unavailableMs": 3235,
+      "downtimeMs": 3235,
+      "unknownMs": 2617297,
       "targetMs": {
-        "candidate_4rt": 81699105,
-        "sniper_7ufmve": 81699105,
-        "kaaox": 81699105
+        "candidate_4rt": 83771430,
+        "sniper_7ufmve": 83771430,
+        "kaaox": 83771430
       },
-      "targetCountAtEnd": 3
+      "targetCountAtEnd": 3,
+      "fullCoverageProven": true,
+      "stateAtStart": {
+        "connected": null,
+        "targetsKnown": false,
+        "targetCount": 0
+      },
+      "stateAtEnd": {
+        "connected": true,
+        "targetsKnown": true,
+        "targetCount": 3
+      }
     }
   },
   "health": {
     "samples": 1440,
-    "firstAt": 1794645867696,
-    "lastAt": 1794732208487,
+    "firstAt": 1794647907718,
+    "lastAt": 1794734248511,
     "wsErrors": {
-      "first": 1061,
-      "last": 3939,
+      "first": 1129,
+      "last": 4007,
       "delta": 2878,
       "resets": 0
     },
     "dataGapCount": {
-      "first": 8,
+      "first": 0,
       "last": 0,
-      "delta": -8,
-      "resets": 6
+      "delta": 0,
+      "resets": 3
     },
     "rpcErrors": {
       "first": 0,
@@ -1080,10 +1068,10 @@
         "confirmedSignatures": 0,
         "launches": 0,
         "missed": 0,
-        "wsErrors": 3939,
+        "wsErrors": 4007,
         "issues": [],
         "unresolvedWs": 0,
-        "lastHeartbeatAtMs": 1794732207513,
+        "lastHeartbeatAtMs": 1794734247874,
         "rpc": {
           "requests": 4,
           "errors": 4,
@@ -1102,9 +1090,9 @@
         },
         "dataGapCount": 0,
         "activity": "IDLE_VERIFIED_BY_BACKFILL",
-        "lastId": 112139,
+        "lastId": 114586,
         "state": "HEALTHY",
-        "lastReplyAtMs": 1794732207517,
+        "lastReplyAtMs": 1794734247878,
         "pending": 0
       },
       "websocketChannels": [
@@ -1139,8 +1127,8 @@
     {
       "name": "kaaox",
       "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
-      "lastWsMessageAt": "2026-11-15T00:02:47.840Z",
-      "cursor": "KqUApjU49N6D9ZmP7eZkcqfSH5NrQpQcKJb8K24ZVqnpcNiJ7LnTgJQZhkQtJLbCWZA6aRqt95hzVMuVd5gYpxu",
+      "lastWsMessageAt": "2026-11-15T09:17:10.236Z",
+      "cursor": "2AzTGQbiv1EgCi7qwBv3vXqifa7BHtvP3RhWd8sGpH8jw86767P1ciHb2aZRcDqSAne8YzFDBVSLF24VzmvBqrG4",
       "observedInWindow": true
     }
   ],

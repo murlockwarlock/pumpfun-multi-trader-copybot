@@ -32,49 +32,103 @@ function perChannel(events, predicate) {
   return out;
 }
 
-function coverage(events, from, to) {
+function coverage(events, from, to, expectedTargets = 3) {
   const channels = new Map();
-  const ensure = name => channels.get(name) ?? (channels.set(name, { connected: false, targets: new Set(), coveredMs: 0, partialMs: 0, unavailableMs: 0, targetMs: {} }), channels.get(name));
+  const ensure = name => channels.get(name) ?? (channels.set(name, {
+    connected: null,
+    targetsKnown: false,
+    targets: new Set(),
+    fullMs: 0,
+    partialMs: 0,
+    downtimeMs: 0,
+    unknownMs: 0,
+    targetMs: {}
+  }), channels.get(name));
+  const applyHealth = row => {
+    for (const channel of row.websocketChannels ?? []) {
+      const state = ensure(channel.name);
+      // Health has a connection bit and a count, but not subscription IDs. It
+      // can prove downtime, never full target coverage by itself.
+      if (state.connected === null) state.connected = channel.connected === true;
+      if (state.connected === true && Number.isFinite(channel.subscriptions) &&
+          state.targetsKnown && state.targets.size !== channel.subscriptions) {
+        state.targetsKnown = false;
+        state.targets.clear();
+      }
+    }
+  };
+  const apply = row => {
+    if (row.event === "health") return applyHealth(row);
+    if (!["websocket_open", "subscribed", "websocket_closed", "websocket_error", "websocket_handshake_timeout"].includes(row.event)) return;
+    const state = ensure(row.websocketSource ?? row.channel);
+    if (row.event === "websocket_open") {
+      state.connected = true;
+      state.targetsKnown = false;
+      state.targets.clear();
+    } else if (row.event === "subscribed") {
+      state.connected = true;
+      state.targetsKnown = true;
+      if (row.sourceName) state.targets.add(row.sourceName);
+    } else if (["websocket_closed", "websocket_error", "websocket_handshake_timeout"].includes(row.event)) {
+      state.connected = false;
+      state.targetsKnown = true;
+      state.targets.clear();
+    }
+  };
+  const classify = state => {
+    if (state.connected === null || (state.connected === true && !state.targetsKnown)) return "unknownMs";
+    if (state.connected === false) return "downtimeMs";
+    if (state.targets.size >= expectedTargets) return "fullMs";
+    return "partialMs";
+  };
+  const ordered = events.filter(row => {
+    const t = timeOf(row);
+    return t != null && t <= to;
+  }).sort((a, b) => timeOf(a) - timeOf(b));
+  // Reconstruct the state immediately before the requested window. Without a
+  // pre-window ACK/open/close (or an explicit health state), the interval is
+  // UNKNOWN rather than incorrectly counted as downtime.
+  for (const row of ordered) if (timeOf(row) < from) apply(row);
+  const stateAtStart = Object.fromEntries([...channels].map(([name, state]) => [name, {
+    connected: state.connected, targetsKnown: state.targetsKnown, targetCount: state.targets.size
+  }]));
   let cursor = from;
   const accrue = at => {
     const end = Math.max(cursor, Math.min(to, at));
     const duration = end - cursor;
     if (duration <= 0) return;
     for (const state of channels.values()) {
-      if (state.connected && state.targets.size) state.coveredMs += duration;
-      else if (state.connected) state.partialMs += duration;
-      else state.unavailableMs += duration;
-      for (const target of state.targets) state.targetMs[target] = (state.targetMs[target] ?? 0) + duration;
+      state[classify(state)] += duration;
+      if (state.connected === true && state.targetsKnown) {
+        for (const target of state.targets) state.targetMs[target] = (state.targetMs[target] ?? 0) + duration;
+      }
     }
     cursor = end;
   };
-  for (const row of events.filter(r => {
-    const t = timeOf(r);
-    return t != null && t >= from && t <= to && ["websocket_open", "subscribed", "websocket_closed", "websocket_error", "websocket_handshake_timeout"].includes(r.event);
-  }).sort((a, b) => timeOf(a) - timeOf(b))) {
-    accrue(timeOf(row));
-    const state = ensure(row.websocketSource ?? row.channel);
-    if (row.event === "websocket_open") state.connected = true;
-    if (row.event === "subscribed") {
-      state.connected = true;
-      if (row.sourceName) state.targets.add(row.sourceName);
-    }
-    if (["websocket_closed", "websocket_error", "websocket_handshake_timeout"].includes(row.event)) {
-      state.connected = false;
-      state.targets.clear();
-    }
+  for (const row of ordered) {
+    const at = timeOf(row);
+    if (at < from) continue;
+    accrue(at);
+    apply(row);
   }
   accrue(to);
+  const stateAtEnd = Object.fromEntries([...channels].map(([name, state]) => [name, {
+    connected: state.connected, targetsKnown: state.targetsKnown, targetCount: state.targets.size
+  }]));
   return Object.fromEntries([...channels].map(([name, state]) => [name, {
-    coveredMs: state.coveredMs,
+    fullMs: state.fullMs,
     partialMs: state.partialMs,
-    unavailableMs: state.unavailableMs,
+    downtimeMs: state.downtimeMs,
+    unknownMs: state.unknownMs,
     targetMs: state.targetMs,
-    targetCountAtEnd: state.targets.size
+    targetCountAtEnd: state.targets.size,
+    fullCoverageProven: state.fullMs > 0,
+    stateAtStart: stateAtStart[name] ?? { connected: null, targetsKnown: false, targetCount: 0 },
+    stateAtEnd: stateAtEnd[name] ?? { connected: null, targetsKnown: false, targetCount: 0 }
   }]));
 }
 
-export function summarizeWebsocketEvents(input, { from = null, to = null } = {}) {
+export function summarizeWebsocketEvents(input, { from = null, to = null, expectedTargets = 3 } = {}) {
   const rows = (Array.isArray(input) ? input : String(input).split(/\r?\n/).map(line => {
     try { return JSON.parse(line); } catch { return null; }
   }).filter(Boolean)).map(row => ({ ...row, _time: timeOf(row) })).filter(row => row._time != null).sort((a, b) => a._time - b._time);
@@ -139,6 +193,7 @@ export function summarizeWebsocketEvents(input, { from = null, to = null } = {})
     signaturesFound: row.signaturesFound ?? null, signaturesProcessed: row.signaturesProcessed ?? null,
     signaturesQuarantined: row.signaturesQuarantined ?? null, cursor: row.cursor ?? null
   }));
+  const coverageReport = coverage(rows, start, end, expectedTargets);
   return {
     window: { from: new Date(start).toISOString(), to: new Date(end).toISOString(), durationMs: Math.max(0, end - start), parsedRows: rows.length, rows: events.length },
     events: byEvent,
@@ -147,7 +202,7 @@ export function summarizeWebsocketEvents(input, { from = null, to = null } = {})
     subscriptions,
     targetEvents: Object.fromEntries(Object.entries(targetEvents).map(([key, value]) => [key, { ...value, signatures: value.signatures.size }])),
     backfill,
-    coverage: coverage(rows, start, end),
+    coverage: coverageReport,
     health: { samples: health.length, firstAt: firstHealth?._time ?? null, lastAt: lastHealth?._time ?? null,
       wsErrors: healthCounter("wsErrors"), dataGapCount: healthCounter("dataGapCount"),
       rpcErrors: healthCounter("rpc.errors"), latest: lastHealth ? { launchFollow: lastHealth.launchFollow, websocketChannels: lastHealth.websocketChannels } : null },
@@ -158,7 +213,7 @@ export function summarizeWebsocketEvents(input, { from = null, to = null } = {})
       heartbeatTimeouts: byEvent.websocket_heartbeat_timeout ?? 0,
       subscribeTimeouts: byEvent.websocket_subscribe_timeout ?? 0,
       subscriptionErrors: byEvent.subscription_error ?? 0,
-      fallbackHasThreeSubscriptions: Object.values(subscriptions.fallback ?? {}).reduce((n, count) => n + count, 0) >= 3,
+      fallbackHasThreeSubscriptions: (coverageReport.fallback?.fullCoverageProven ?? false),
       noMessagesCouldBeInactivity: targetMessages.every(target => !target.observedInWindow)
     }
   };

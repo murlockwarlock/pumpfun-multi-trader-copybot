@@ -3,7 +3,7 @@
 export function readOnlyBudgetFetch({ request = fetch, now = Date.now, perSecond = 8, perMinute = 120 } = {}) {
   const calls = [];
   const latencyMs=[];
-  const stats={requests:0,errors:0,rateLimited:0,budgetRejected:0,totalMs:0,methods:{}};
+  const stats={requests:0,errors:0,rateLimited:0,budgetRejected:0,totalMs:0,methods:{},endpointRequests:{},endpointRateLimited:{}};
   let coolUntil = 0;
   const guarded = async (url, options) => {
     const body = JSON.parse(options.body);
@@ -15,9 +15,12 @@ export function readOnlyBudgetFetch({ request = fetch, now = Date.now, perSecond
     calls.push(...methods.map(() => time));
     stats.requests+=methods.length;
     for (const m of methods) stats.methods[m]=(stats.methods[m]??0)+1;
+    let endpointHost="unknown";
+    try { endpointHost=new URL(url).host; } catch { /* keep the redacted bucket */ }
+    stats.endpointRequests[endpointHost]=(stats.endpointRequests[endpointHost]??0)+methods.length;
     try {
       const response = await request(url, options);
-      if (response.status === 429) { stats.rateLimited++; coolUntil = now() + 30000; throw Error("shadow_rpc_429_cooldown"); }
+      if (response.status === 429) { stats.rateLimited++; stats.endpointRateLimited[endpointHost]=(stats.endpointRateLimited[endpointHost]??0)+1; coolUntil = now() + 30000; throw Error("shadow_rpc_429_cooldown"); }
       if (!response.ok && response.ok!==undefined) stats.errors++;
       if (response.ok && response.clone) { const j=await response.clone().json(); if(j.error) stats.errors++; }
       return response;

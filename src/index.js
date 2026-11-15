@@ -316,6 +316,7 @@ async function processConfirmedSignature(target, signature, source, observedAtMs
     ? await resolvePumpCandidates(confirmedSignal.trades, rpc)
     : await resolvePumpCandidates(parsePumpTrades(tx, target.wallet, signature), rpc);
   const { trades, unsupportedTrades } = resolution;
+  const deliverySource = source.startsWith("websocket") ? source : "backfill";
   for (const trade of trades) if (trade.side === "SELL" && observedAtMs !== null && source.startsWith("websocket")) {
     launchPost(target, { kind: "resolvedSell", trade: { ...trade, observedAtMs } });
   }
@@ -323,6 +324,7 @@ async function processConfirmedSignature(target, signature, source, observedAtMs
     const trade = attributedTrade({
       ...unsupported.trade,
       observedAtMs,
+      deliverySource,
       signalSource: "confirmed_unsupported_route"
     }, target);
     log("unsupported_trade_route", {
@@ -343,6 +345,7 @@ async function processConfirmedSignature(target, signature, source, observedAtMs
     enqueueTrade(attributedTrade({
       ...original,
       observedAtMs,
+      deliverySource,
       signalSource: "confirmed_transaction"
     }, target), source, { shadowEligible: true })));
   target.ingestion.markProcessed(signature);
@@ -488,6 +491,7 @@ function processWebsocketSignature(target, value, slot, observedAtMs) {
           }
           await Promise.all(trades.map(trade => enqueueTrade(attributedTrade({
             ...trade, decodeMs, resolveMs, ingressQueueMs: start - queued, observedAtMs,
+            deliverySource: "websocket",
             signalSource: "processed_logs"
           }, target), "websocket_processed_fast", { shadowEligible: true })));
           return trades;
@@ -526,6 +530,7 @@ function processWebsocketSignature(target, value, slot, observedAtMs) {
         const trade = attributedTrade({
           ...unsupported.trade,
           observedAtMs,
+          deliverySource: "websocket",
           signalSource: "processed_unsupported_route"
         }, target);
         log("unsupported_trade_route", {
@@ -592,6 +597,7 @@ function processWebsocketSignature(target, value, slot, observedAtMs) {
             ...trade,
             observedAtMs,
             decodeMs, resolveMs, ingressQueueMs,
+            deliverySource: "websocket",
             signalSource: "verified_fast"
           }, target), "websocket_verified_fast", { shadowEligible: true })));
       } else {
@@ -610,6 +616,7 @@ function processWebsocketSignature(target, value, slot, observedAtMs) {
           enqueueTrade(attributedTrade({
             ...trade,
             observedAtMs,
+            deliverySource: "websocket",
             signalSource: "confirmed_mismatch"
           }, target), "websocket_fast_mismatch", {
             shadowEligible: confirmedTrades.length > 0,
@@ -902,9 +909,19 @@ function connect(channel) {
 
     const result = payload?.params?.result;
     const value = result?.value;
-    if (!value?.signature || value.err) return;
     const target = subscriptionTargets.get(payload?.params?.subscription);
     if (!target) return;
+    if (value?.signature) {
+      log("websocket_notification_received", {
+        websocketSource: channel.name,
+        sourceWallet: target.wallet,
+        sourceName: target.name,
+        signature: value.signature,
+        slot: result?.context?.slot ?? null,
+        err: value.err ?? null
+      });
+    }
+    if (!value?.signature || value.err) return;
     target.lastWsMessageAt = observedAtMs;
     launchPost(target, { value, slot: result?.context?.slot ?? null, observedAtMs });
     processWebsocketSignature(target, value, result?.context?.slot ?? null, observedAtMs);
