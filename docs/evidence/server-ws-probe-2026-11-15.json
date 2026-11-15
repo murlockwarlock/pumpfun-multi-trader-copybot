@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-15T09:15:05Z",
+  "readOnly": true,
+  "endpoints": [
+    {
+      "role": "primary",
+      "scheme": "wss",
+      "host": "mainnet.helius-rpc.com",
+      "port": 443,
+      "hostFingerprint": "fb7e5aa59c748641",
+      "queryPresent": true,
+      "dns": { "ok": true, "families": { "IPv4": 2, "IPv6": 2 }, "error": null },
+      "tcp": { "IPv4": { "attempted": 2, "succeeded": 2, "errors": {} }, "IPv6": { "attempted": 2, "succeeded": 0, "errors": { "NETWORK_FAILURE": 2 } } },
+      "tls": { "ok": true, "version": "TLSv1.3" },
+      "upgrade": { "responseReceived": true, "statusCode": 429, "accepted": false, "authDenied": false, "rateLimited": true, "retryAfterPresent": false, "rateLimitHeadersPresent": false }
+    },
+    {
+      "role": "fallback",
+      "scheme": "wss",
+      "host": "mainnet.helius-rpc.com",
+      "port": 443,
+      "hostFingerprint": "fb7e5aa59c748641",
+      "queryPresent": true,
+      "dns": { "ok": true, "families": { "IPv4": 2, "IPv6": 2 }, "error": null },
+      "tcp": { "IPv4": { "attempted": 2, "succeeded": 2, "errors": {} }, "IPv6": { "attempted": 2, "succeeded": 0, "errors": { "NETWORK_FAILURE": 2 } } },
+      "tls": { "ok": true, "version": "TLSv1.3" },
+      "upgrade": { "responseReceived": true, "statusCode": 101, "accepted": true, "authDenied": false, "rateLimited": false, "retryAfterPresent": false, "rateLimitHeadersPresent": false }
+    }
+  ],
+  "secrets": "RPC query values and keys were not emitted"
+}

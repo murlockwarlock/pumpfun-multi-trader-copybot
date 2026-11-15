@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-15T08:39:11Z",
+  "systemd": "active",
+  "stopLive": true,
+  "liveTraderWallets": "none",
+  "runningLiveTraderWallets": "none",
+  "liveDispatchOrSettlement": {
+    "LIVE_SUBMITTED": 0,
+    "LIVE_SUBMIT_UNKNOWN": 0,
+    "LIVE_BUY": 0,
+    "LIVE_SELL": 0,
+    "LIVE_CLOSE": 0
+  },
+  "systemdJournalSubmitOrAmbiguous": 0,
+  "websocket": {
+    "primaryConnected": false,
+    "fallbackConnected": true,
+    "fallbackSubscriptions": 3
+  },
+  "fastVerification": {
+    "detected": 45,
+    "verified": 45,
+    "mismatches": 0,
+    "verificationErrors": 0
+  },
+  "shadowProbeCoverage": {
+    "kaaox": { "requested": 4, "completed": 3, "failed": 1 },
+    "sniper_7ufmve": { "requested": 17, "completed": 2, "failed": 15 }
+  },
+  "note": "Read-only status snapshot; no restart, deploy, observer change, key or endpoint is included."
+}

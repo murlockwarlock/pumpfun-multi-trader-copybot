@@ -1,0 +1,1144 @@
+{
+  "window": {
+    "from": "2026-11-14T09:18:23.877Z",
+    "to": "2026-11-15T09:18:19.680Z",
+    "durationMs": 86395803,
+    "parsedRows": 9785,
+    "rows": 9785
+  },
+  "events": {
+    "health": 1440,
+    "launch_follow_warning": 2887,
+    "websocket_closed": 2880,
+    "websocket_heartbeat": 1918,
+    "subscribing": 3,
+    "subscribed": 9,
+    "target_trade": 146,
+    "live_result": 146,
+    "fast_signal_dispatched": 44,
+    "fast_shadow_probe_failed": 16,
+    "shadow_result": 146,
+    "fast_signal_verified": 44,
+    "backfill_ok": 97,
+    "unsupported_trade_route": 3,
+    "fast_shadow_probe": 5,
+    "live_daily_risk_reset": 1
+  },
+  "close": {
+    "primary": {
+      "count": 2877,
+      "codes": {
+        "1006": 2877
+      },
+      "clean": 0,
+      "reasons": {
+        "unknown": 2877
+      },
+      "reconnectDelayMs": {
+        "n": 2877,
+        "p50": 30000,
+        "p95": 30000,
+        "p99": 30000
+      },
+      "connectionAgeMs": {
+        "n": 2877,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "lastPongAgeMs": {
+        "n": 2877,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "firstAt": 1794647919703,
+      "lastAt": 1794734299680
+    },
+    "fallback": {
+      "count": 3,
+      "codes": {
+        "1006": 3
+      },
+      "clean": 0,
+      "reasons": {
+        "unknown": 3
+      },
+      "reconnectDelayMs": {
+        "n": 3,
+        "p50": 1000,
+        "p95": 1000,
+        "p99": 1000
+      },
+      "connectionAgeMs": {
+        "n": 3,
+        "p50": 11287300,
+        "p95": 39138402,
+        "p99": 39138402
+      },
+      "lastPongAgeMs": {
+        "n": 3,
+        "p50": 32697,
+        "p95": 37170,
+        "p99": 37170
+      },
+      "firstAt": 1794650525015,
+      "lastAt": 1794690710140
+    }
+  },
+  "heartbeat": {
+    "fallback": {
+      "count": 1918,
+      "rttMs": {
+        "n": 1918,
+        "p50": 15,
+        "p95": 17,
+        "p99": 30
+      },
+      "firstAt": 1794647922817,
+      "lastAt": 1794734271760
+    }
+  },
+  "subscriptions": {
+    "fallback": {
+      "candidate_4rt": 3,
+      "sniper_7ufmve": 3,
+      "kaaox": 3
+    }
+  },
+  "targetEvents": {
+    "kaaox": {
+      "total": 9,
+      "BUY": 7,
+      "SELL": 2,
+      "signatures": 9
+    },
+    "sniper_7ufmve": {
+      "total": 137,
+      "BUY": 17,
+      "SELL": 120,
+      "signatures": 137
+    }
+  },
+  "backfill": [
+    {
+      "at": "2026-11-14T11:11:43.172Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5zJYKD4NNgBjxYTJj9TdZz9YEGXPuNqtB8qcuDiNnxpqVFwwpXjY9JaqcHyZqtAJKitzbnfQTCenrtenYq8AZhDy"
+    },
+    {
+      "at": "2026-11-14T11:12:13.172Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "k1qD9rkT2uew5ZmxSyWBSAjAXHjn8m8xkVeH84Hti8ndf7MvrdfJm1KpQAwaVpPCZt2ijobFGijcjvQZ4dYPKuQ"
+    },
+    {
+      "at": "2026-11-14T11:12:58.176Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4vfG6HRxG8xKgZmHqFAUPesZiTk7NmruA2zbSADrJwa9EcJ7gcn9cvWHiu7sXyyyj3NP6nVw4kRJBC8G7YTEuPzQ"
+    },
+    {
+      "at": "2026-11-14T11:13:13.186Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3Jz7KNmuXEa6LzwWNojmSeYwH1SkQHV9d7t9VnLutNTzDcWmWjAX8HRcGnuXASra4yjbahFpaYesASVPL2K8XZBh"
+    },
+    {
+      "at": "2026-11-14T12:46:58.507Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 1,
+      "signaturesQuarantined": 0,
+      "cursor": "5LUcRmLcjxbFRuAEEvUBaCPEABz2ZwDMWdhq9u72j4FDtG7o3QuXmbVf6deS8rUKdgtawxq972vgBgPxgnYhFLsu"
+    },
+    {
+      "at": "2026-11-14T12:47:13.383Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 8,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "52JC5mJ9NHDR66GNPV1gmwmgD1K31bVh3Abn4Lgs7yAFsHXnVUe2uqevtsTak7F61D5cgmFjN7zcJUxp3jkYvKJN"
+    },
+    {
+      "at": "2026-11-14T12:47:28.384Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3qQuKnjQqcytjwYzcia1LozZDoqPi8W1xGELqnnu4qZnveWN5A5iTdwDCjsmtHjpBziHr87wSK5PUz8UfPN5wK6B"
+    },
+    {
+      "at": "2026-11-14T12:59:28.406Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "zgcgRtrvfQRb4ADsdB2aGWPVKkXFrW79ckzcC85fzprg839ALcEGZWg2BDLvPvhKj51xEXBpG9n7VzjTnRfKZzp"
+    },
+    {
+      "at": "2026-11-14T13:01:43.606Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 6,
+      "signaturesProcessed": 1,
+      "signaturesQuarantined": 0,
+      "cursor": "4rubJMDQymwb1RpwywnDcYVA5cyLvcGV7G9oL2DWJgzVqsKbDkucirnjBdsH9PnEUjeLCoZ2JQ4wDBaVsAayhvTP"
+    },
+    {
+      "at": "2026-11-14T13:01:58.410Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 5,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3XWnkNqwJJSMqcQCmSQ3d8gJCCeicHekw2K4MYVw3HBrqWSUkPPwKRmD8yqXnKs89JMLtFg75ULezEznVrMn5H3e"
+    },
+    {
+      "at": "2026-11-14T13:03:13.424Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "FgKsdpFzE7cUoetEUbrPFb8scVkqZ9kcTYGd9YCHECdHdZgBj85vhvPrwtLSaN9dYHc8deycCGyAk6neG1HKNqW"
+    },
+    {
+      "at": "2026-11-14T13:04:43.419Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5JHbTe4gqWWhowpNwrbxfNFaKB4oQ8X8zZHuE643PCQZY7ZU7s1DLsG9Gg3ChHPiJEUppXnT7GPthv2y3u3ekySt"
+    },
+    {
+      "at": "2026-11-14T13:07:43.432Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5c3BADMpXpR4HsfAohqiPnS27UNw6FABoZKo9aPA5xaTP1biXYPAoqqpVxxA7qQxsikLkuWciyuVvNHYhai2Ye1J"
+    },
+    {
+      "at": "2026-11-14T13:11:28.425Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 3,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2Knm2WSwV3BNgCbGwX5hRwiEbsrcCjs8Pxmgwv4CUNWYiW2zygFfpE179mzTxpJz78UYq4vLD4hjpDREiQcyXdtV"
+    },
+    {
+      "at": "2026-11-14T13:11:43.433Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 8,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5oxFD44LR8MHqdMk7S4L4c4rfb1nv9tdv12jbPTjHxS3ft6wEZj6CEH9J93dMQcLBhr6anuKwz2zeSXUjoanRhCx"
+    },
+    {
+      "at": "2026-11-14T13:12:58.432Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3LLX8spJQscEqFGD1pcCgb5o518NvCzvyKTfoeKAWnCDuKKczCa494sLMpAZnB9kmPuTktwnZFhHG9ryBB8pNDQ9"
+    },
+    {
+      "at": "2026-11-14T13:16:58.607Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 1,
+      "signaturesQuarantined": 0,
+      "cursor": "4TwSi7a4TGaMzWdbsXCPYHWTUv5k83Vv57hLtGYs3ZSAG5FEuTGFYDH4vXZeJfLaTW18d5MznUPoMikyAxuDTumu"
+    },
+    {
+      "at": "2026-11-14T13:22:28.442Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 5,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2P3FTmGJMB4cJQHRXTEMeUAaSxS8UcBiTrYm1vhzabuoFp7P32N4Umzj9jL9r1SbaLxvsSgFGwLsuBdxgPHN5vos"
+    },
+    {
+      "at": "2026-11-14T13:22:43.451Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 6,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2q6q1F8rxu6YXhyBrGdqsC4DFGqHVKKDffK84teKupm38C3DvLmufTz63J1UxqBg8U642d91trxJRjVt33aNabas"
+    },
+    {
+      "at": "2026-11-14T13:24:43.443Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4Jjun2DAAtd3yog1472ZaursUSWnqNeQpKXQ5SUcWJeCKEW52wH4SvfXqj4EHWk4tRh6MhmwRpiBUiTApyLmg1Hn"
+    },
+    {
+      "at": "2026-11-14T13:30:58.469Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2efnk2G8EyJrre1dB74gWLD6YvuXT6JamEB5pzox3TFnuCstQaPVofXSfjsh7Qpwb74it1hr8rSQ358UPRX6SuU"
+    },
+    {
+      "at": "2026-11-14T13:31:13.467Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "dUP3W1v32cLugumzqLAeNKCG72G3ZNERJitW1nF55fjHVRpMfwBgfHrwownfFHGvjA6A14prrxQGb8cc78f7Bub"
+    },
+    {
+      "at": "2026-11-14T13:31:43.470Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "RkUQGfvqRZ4CVtAJaAz4hXt7NVMFx5N53emfeZqVPmjH3y2BfpFtijxfbpvJb6T7Yj6SUJDPZaesC6pQsgb7Tbx"
+    },
+    {
+      "at": "2026-11-14T13:31:58.483Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5xg6rUpPfyTTk9hcFMmPvUKoKGWNFBr38JhwUPmwECbEQAKJDGCcskWs1bf1ztfPpNUyXXo6AnmE3fmPeLvebRag"
+    },
+    {
+      "at": "2026-11-14T13:33:43.471Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 7,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4RP5BJA1u4JYr3AbEBwnXKWrjhUX1nfUMhfUycqr8cpc9zNSuXeaE7NozSudHVxczDAcZYZVw31wihkjTVt2wXwn"
+    },
+    {
+      "at": "2026-11-14T13:33:58.472Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 4,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "66s4wnWGrFnMCDU1camWBmJxkLcjr8cJrvUCMZqtYihbmdumKqvWe8jqno355ZxW4nWrYCMbNzUxJeTtsCaDX21P"
+    },
+    {
+      "at": "2026-11-14T13:34:58.481Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4KE8wyJsBQ4jgJXfqL9vQD2rrG6yP37wf6djBF3bvKUskNBC5n1Rzp8vMoWC7pbv6nCL1yZ3353jFSdjraMfiZGQ"
+    },
+    {
+      "at": "2026-11-14T13:36:58.502Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 7,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3AfJtAKMVk69BcGoTuJVHLABvw1qshxabBjTH456Ptrv5FJsMx1YWe7mWVAmp5T3i1QfcsBVNuJL2d9aqawA3Gzb"
+    },
+    {
+      "at": "2026-11-14T13:37:13.488Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 4,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "61Z9rvsZvMjYZPANAJu2n8YwWKmfRJDNDRRmdhyUshQzBoThnAAGvbrdh8CeRd7FD3wgrsPVkuSjw9KYThvwPqUx"
+    },
+    {
+      "at": "2026-11-14T13:43:13.512Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3DdbUmYXAJ34AEYkKYbZJCCTiXTDQfLr5kytk6FFWf7Tt1MgMSCELHTGTyGRG7EeGCvX4uokun9vVbhg7hx8y1o5"
+    },
+    {
+      "at": "2026-11-14T13:43:58.507Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "53Scbp3ryu4rHAg624JTMpLb3WFs2LRkos8m2bNadsaFmpQHQEJ9TjHF7WyqKWfJnByrWoQ1Ge7UtsaAHCu2HmTa"
+    },
+    {
+      "at": "2026-11-14T13:45:58.510Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4381wvpVH8t7prtKTo6JauZZ3JVARi9gbbmSrUt17mnnsDQoGkaJgARykpaiRvqhJwy97LgqURkJ7n5GjTjh9Qrm"
+    },
+    {
+      "at": "2026-11-14T13:50:28.526Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 6,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3dntCig6aL4Kwds3DjuDRJaw5PWT3uMwamkebqbJaQHQKZCPoubQWYz9wFT5VTtECnh6EC2SF4jNfS6LAHqzErqh"
+    },
+    {
+      "at": "2026-11-14T13:50:43.519Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 5,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "62wVwGrNmpuLnsS1Jcbo31r5Qby6bBhtfGq874sfkaNBso7vjZqEXuV3VmD54fHfGcz9fwgqX6Wb6pWhuvzKPzGn"
+    },
+    {
+      "at": "2026-11-14T13:59:58.538Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "Ygg9c5SQu56N6T7b3259CavscBmgBUA7dWe3HMPwqfMYXF5gdSndpXVrE21cdzPD2Af4sJzNJ4nAxAGnYFgWyEz"
+    },
+    {
+      "at": "2026-11-14T14:00:13.541Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 10,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3a7FtcQQxrXLVpPKttCsst7kHBhE6DfeUbXrnbNkuYx7U2DLKht6jLHgtg1z3eXyiKLRxTHig4kcwNxKfJwg9n14"
+    },
+    {
+      "at": "2026-11-14T14:00:28.542Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2fBcZGM7xA4wJhzBAFV3pZXVSQhfNv4UBD4mBJvgRbDiw1VMnQxh5dyL9b8sBbhRP6YMJFLZhDFdLPQ2oAcRvZ3o"
+    },
+    {
+      "at": "2026-11-14T14:04:43.553Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 10,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "69idAg3cVxu5JmgVZ9CedGvgc3iX6jBEXerTHGF5x7E3tkaNP26zRyxrEQ759pXLCkB5X8Y7kqhVFJDLrTwFk2x"
+    },
+    {
+      "at": "2026-11-14T14:04:58.553Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "35bdg8E4aN5q7PzhaJQx3wvqbMuspsczwANd7MznwiMuKYWdGCUaMdc5o1gv4i2oBUQAftTu855VrYvp2uutvv1Q"
+    },
+    {
+      "at": "2026-11-14T14:05:58.563Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2KPqFZF6ZofQc6DHKeEk2BfQpvHNNVhzvaqYqUhodKsu1VFb5pGBcZMkm1AJCGRoTVwhHipbCeYhmUCiAqLLP6ZR"
+    },
+    {
+      "at": "2026-11-14T14:06:43.557Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "45K8e2tZ3PcvQECmG2eCqUGDPNB4Fo1VC3LKNDz6wgQWFnNGXBpLRfePqUu18eZ5PnPWvtFDbP2g1URPE1SdYmjM"
+    },
+    {
+      "at": "2026-11-14T14:07:43.563Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "52FUrA66NkDievxPaLh3k4Y8T7Jii7bd8Fymqjtfuhiv8jGRYVFNMD1AXRUwh9vtQbJsFJiipM8zHbeYa2nc1Z35"
+    },
+    {
+      "at": "2026-11-14T14:08:58.557Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5NxWa4fXKzTWbiAwmerRxeDzFahVd2QMXJBqV9t1n2mzuBjLScCY5n3WUprHSEtuxkuPndxE5Ecj4ZjPyEFmtaRy"
+    },
+    {
+      "at": "2026-11-14T14:14:13.566Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2wPJTAwV5jFW2vWKsL7CQTFo7YQ9udZZLp1PdNYNk9DobpNtj5462tU7X6P9CguKmxxEPWivAcKpshrxryvkLCFE"
+    },
+    {
+      "at": "2026-11-14T14:16:13.582Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "EtJAkZ9GVojoWnCKYSi74DopvozZivBnxe26xjVXHycY393JfQmbs1qYyNtAuqmk5ezN6Xatp9hBz37LjNFduKC"
+    },
+    {
+      "at": "2026-11-14T14:17:28.578Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "26fPEAZ86gzexqAfGdVFbWrsJVL5XCPVXdcU5WW8FHdjoVmecBvfDmnGK8CnyrxcyHYaUGinz5T1kcEcdcwZgaHi"
+    },
+    {
+      "at": "2026-11-14T14:18:13.579Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3WBY7hCy38cKHWFbXYckKccfHEt6p8SazrdxqzQAQYF7JS2pCTTPSc3yeraDu4qWEoHh7uZhRohS4ENat2iwfkwQ"
+    },
+    {
+      "at": "2026-11-14T14:39:58.625Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3PVZrQWxLKt6svamd3LWwdFterqezGz4HeyFEydwx2h1eNmo4ADdT6VxMZeWXgTztvXk91ttsn3yKvaub6d1fiMB"
+    },
+    {
+      "at": "2026-11-14T14:47:43.647Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3pRrLDypCXpRvFAxCALKdyTEgDCmFQpqnnGPZCfiZcD6AL2bM1VtLDNc1rkyk3GP5g4c6hYzuQaNWNBUNbt82w9j"
+    },
+    {
+      "at": "2026-11-14T14:55:28.667Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5RgTp3nY2BH8hzBAE8sHnTBtafkyfX9czE1qMjQgks6Weqknr8MqL9iNJMHiRwkrMCCtY5B7gGLp9a8dn5eVUrt5"
+    },
+    {
+      "at": "2026-11-14T15:31:13.738Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2MJNv6Z9J4FhF9oU88cwA18xN5BG3vboqcqdN9CBZyCL9Eq1QEMnJp7DC7Tgkc9XbYE1KVoy7FpW8dVooV3UuxFL"
+    },
+    {
+      "at": "2026-11-14T15:31:28.742Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3gDwYVzJeZs4pkuu39UvnHhUUFrfuEWwmj8fv2Ba5g3eMVi1BBvUpYWtCSCeYrHazBQdg1GskiFJZJon5yvkNyh3"
+    },
+    {
+      "at": "2026-11-14T15:32:13.737Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "YzHeswHLbbUqToZmqJT7yiafEe4rZ8fhTMBgFBiTyU2HeL1ShwqcFKufF3NvRqpEUqBUAdcLkr3AzX7wn2Un2wC"
+    },
+    {
+      "at": "2026-11-14T15:32:28.747Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4PRbHERJmkKk3cCFQ3QwLFYgewppqpraj6uUA6827chYvMcDUZ4PXAMbB4QusKPLnEAao7e73PxkBVuuLc2UkJVC"
+    },
+    {
+      "at": "2026-11-14T16:20:13.855Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 4,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "UFGhnPGy9NiCSUDoY145rdPZzuKgnTWbbmqYpFQXYrtsbs59Qgz3m7ACcpkKMwxtZAjG7adUYjtc86jcd48XP7G"
+    },
+    {
+      "at": "2026-11-14T16:20:29.074Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 7,
+      "signaturesProcessed": 1,
+      "signaturesQuarantined": 0,
+      "cursor": "5GbCd6X5kn1drbfz7XEpRornuq77zvStezJUdm1ryfBE94Yrk728MZV4qQDQ89iNcwKWHG4vtHiX5Jxq1rPs5nzA"
+    },
+    {
+      "at": "2026-11-14T16:20:43.853Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3Gmg9JvTjSg5csa3MeikAauVwMQ53jxoZ8KagNGNmgihrW8MgvtHC4zeKtPvgCrYWhGHuWMo89B5H7jyBELURsVT"
+    },
+    {
+      "at": "2026-11-14T16:26:28.879Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "32Lkv6eK2WggPyjhaCBdZMipLfbY7cE4vvAxj9zf4wBFsa9mNMjdm2987Pm1tQJTruqKBjCeEBAVhv7GEaBt8WfP"
+    },
+    {
+      "at": "2026-11-14T16:31:43.883Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 10,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2rm4XhNxDqLCPBKZmMM65JPfuGkZS4CqjTyxUYYfht1YKpnvVCLtnZHNgWD49VJboEg7Na7634jdubFSJaN9HZah"
+    },
+    {
+      "at": "2026-11-14T16:31:58.893Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5QtQZshSduHKEZW1sP3MkDXXG32hAbcRVYaeMzoUC8QXncxWpNKCEMa755ZYCegbNtQ61jyDzrLTzvCM2SETrC2a"
+    },
+    {
+      "at": "2026-11-14T16:32:13.887Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "FEYhn89PeETSpNNopFRkjJrwxKX8nxVJyWZnTwAYHGpfejYjTiGbV7SK865ZuFKQAGzqpMgLpyqxWbZDhTrBAka"
+    },
+    {
+      "at": "2026-11-14T16:33:28.896Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "UVGgUpKBbhmLgYz2x1p6cZpwvVyg5maJWYGooWf8BQCqZoRKtYS38YT8PjX2JYCJhCSHybM8H2xpmqWU2SnJsEu"
+    },
+    {
+      "at": "2026-11-14T16:36:28.904Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "q84LoCfoerpNGdAuB4nRzDQDXmqNbXDe56QeoSkRft9nqEuqUh9hGLvAm8rQfLq8Sh5H9zBTAegYo7da3A3MPgv"
+    },
+    {
+      "at": "2026-11-14T16:44:43.928Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 9,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2qqE2kemguMD7jv9PZJRKEsESFKvn4B6pA9H142cCUtrYqBGp5Rf2fXwbPNJHFP9cn4zmTAPwkVKdaRkRT8MTxhK"
+    },
+    {
+      "at": "2026-11-14T16:44:58.927Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "pKiYS8qEjkmbpirVC7UWbtNKtysB7Hu831Xw29PwCZWJyXG8UwoWFGJVVWbbHN4tJEWJSh7mcizDZtnfvF7RCsB"
+    },
+    {
+      "at": "2026-11-14T16:48:28.946Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "27Vy4FSqd1yja6tQKkiaCmL8PakYiwCfDpqhY2dsMrA9Y8ZTCEfSzBTLxxavgCMPoNiZcAbwVg4Lrqh4NS4zh5v4"
+    },
+    {
+      "at": "2026-11-14T16:50:58.954Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 7,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "hSgsJoERboPyPLpzR5TivXnwH7ep8dFUcQZMovvACZ9PG2xw9ohmfRUWCKG3abj1eQhw7maP2CznXi3Cuiy6CvH"
+    },
+    {
+      "at": "2026-11-14T16:51:13.948Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 4,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "39R3xvE1UndC84ZYBAfQjhEnqoMMjKdfu4uDe5sJZaRvLqwgsKT9WuEnq7P5A5aqwWsH6JCq6RFQXLR87cJd2Xza"
+    },
+    {
+      "at": "2026-11-14T17:05:58.973Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2cdrWXDH5dxLPYWi9z8NrX9Lzzrics5HXGCryieLPHpZkfgm54szJimoSgMtV6J84dHk8D5eJmKR8Ja4KZYvgWAg"
+    },
+    {
+      "at": "2026-11-14T17:06:13.984Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 9,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2LGBh5ef5ZEFmTnvtsgsNYmtiXta9of1raVwGprQqP6eyQ14zUSL7E6ehZ5DjnSBXfQmD3AYTzdwCq3Ut5Hr4ooa"
+    },
+    {
+      "at": "2026-11-14T17:10:13.996Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 6,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3L96dfjejCWVBmd51ABKKsu4HMUwuhQeFWa1x6HEaDkSexdXNz9ejp7EbsCuFi51QEsND5qjxyMttPJVKSBXySwk"
+    },
+    {
+      "at": "2026-11-14T17:10:28.998Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 4,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2v8YNqmU12XKhYUqqDcVyK4iHdVdrv3jq6A5Byrpv2mqejwchaYG9zRpsUbqXWAJFQCNn1ZwJrHbb4WG2wjFsgH1"
+    },
+    {
+      "at": "2026-11-14T17:14:28.999Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "236jxhGBvoR6dSxWz4XwMCBB6HVsRUcgDrdJWDXZQ7SnxikJzMfSR28xUt9TNu9oh81PH9NJwdAH7bE9U4raTvaW"
+    },
+    {
+      "at": "2026-11-14T17:14:43.998Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4UwbgehjDDsEebQHM5jXyydCyeZbmpvGtBs36azMYjj3Xxi41vYGLA6mKd4QQFqmqyxvnRBeRxVoPdqn9cyvB1GA"
+    },
+    {
+      "at": "2026-11-14T17:15:29.010Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "561ZQCV7u1bjqLSJUyxYhXFWncWhe7hjvwLwC5EB8e4Boy4DAKZnLuNAWr95upgJajvMMEaQZV9vpXUGuxDC9AMF"
+    },
+    {
+      "at": "2026-11-14T17:15:59.002Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4ryYF8uSd7ZPKVChniS1ey2dBaVu5dUPmAZwoamtvSgRsQdKyp2qiZVqgg4YAP7Ees5is8iVJ1Jhfp2uShxrfYpj"
+    },
+    {
+      "at": "2026-11-14T17:16:29.005Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2UhEPVU2Zkw1dGYawHTPA7abiFXKfkn6nyr681ygPw5v4GVc9vjN8eUayKx66HvtpxhWTdKhXDF2Ca5KXhHSkgQB"
+    },
+    {
+      "at": "2026-11-14T17:17:14.014Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4njXue7aPEmWcvS6M4qZjvknyWJMUzjLFzibPPtKo8r2nGrX8d2bMiFkFrnDbnr5oP6icAgNqxVuJ6Jmb9Vn5yUZ"
+    },
+    {
+      "at": "2026-11-14T17:17:44.014Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2Y9ATgN1t3z2dwKtTzWASz3WrdWY2KSPDH9896Z2xRCsCAfW37KN165R5W2F2NBEmh45awcZhY9WFfRhESWfrM2U"
+    },
+    {
+      "at": "2026-11-14T17:18:44.019Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5PcccXxgAkjSjdYPiKGAFqVPxD8DBKSnasivVGnJxqL17odw8PCLjY6zcHd8jVbCXDURQ5qridioHaNoi8RKdXHu"
+    },
+    {
+      "at": "2026-11-14T19:51:14.358Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3Zi7xB9QSs6mNuHHQdTAj96g22w5xAqCiQ3AWx8oUHERzAg8BanVUUwucdqB8aH9GQFv5PAmY13bBLSjDnmCsXaL"
+    },
+    {
+      "at": "2026-11-14T19:51:44.364Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "45FkPGaQUmk1KDns1z7zbwyGRXdQSjdkX8ENEvWdDqCSG9S1H1mQK5F8YHoZq3CAfzrjLB9cuBRWxM2Vo4LLmBc8"
+    },
+    {
+      "at": "2026-11-14T20:02:29.389Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5dt4eatQ5yzNxGsfhG2RfhP4eLom74St7ULHAK1TL7enouhuScMSbbW7frZD7mjrbmpv6emsqDt7VwAnxjf7TFSx"
+    },
+    {
+      "at": "2026-11-14T20:02:44.405Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3W7eUgFUxHwyrbJsXqccMLpwheK1gFpVshKLoCtBBKrXHWDi2F2bf2n3HC2UqvqiC54NF87t8Fg7DUVqYsmZ5g7H"
+    },
+    {
+      "at": "2026-11-14T23:42:59.901Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "52XiT3jzTBCLwNSUD6ZNVwGqv3ER86cJ6VVYAxqQM21Wj7UDUJvRgrCX86QMLQvnjmmzvv488Gxc1S6AeFCdEP8t"
+    },
+    {
+      "at": "2026-11-14T23:43:14.894Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 2,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2v3QfuT4Pq3auMGPJbWrcC8Y7xTS7kzZc1PhaNhZd7G9cSRXHmv768kd92WBEFt2wv5VpHvAm7Nn1Qu5ipMsiRQe"
+    },
+    {
+      "at": "2026-11-14T23:43:29.893Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2iSyddBPnXohPxC72pz5Vh9NSNxvDYHuNX4H5PgVoxhAaufM5amq5wHo9U4qdsGnRFNNrUULRY987JKU3Qv6kPgr"
+    },
+    {
+      "at": "2026-11-14T23:49:44.914Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4bMMTTTz297Uid4ss3yNFqoM23WXiEbCBmTnepmTyvXDYLRYY3jk7ahX8GmGDgNjTe86PZzAZ3DeZTgKYn1YQ14S"
+    },
+    {
+      "at": "2026-11-14T23:49:59.914Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4wbSkRmi7UgBSwgYauwHNYeKWaZMhh43HWFSrJtmLwHdABcbPHFc5imHV9rfg7GrsRnwxuy5yTQwqYxxS3k315x3"
+    },
+    {
+      "at": "2026-11-14T23:50:14.913Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4hR1kYs7aGQUCDyNLaS6YncEcdvwmfVnmHrKY6VjhFQHf1b7FJduoYaPd7Htmrav4fVUH8eYZ9DaAFjFzXdYoP2W"
+    },
+    {
+      "at": "2026-11-14T23:51:29.913Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2s3osfZrntpvWj6TaR3zMpR7JBcMFNL8FwxRL4sC9jaZ2miqWfjqBB8Qn9iCELCRaVnK4vjEs4pfS2gDd2gqU7Fo"
+    },
+    {
+      "at": "2026-11-14T23:51:44.914Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "5VFHA3GmaYuSSMGhsJTFY35JH7Fx1eoRsKCJqkSKJstW8sqhMNCbu26Asv8t43A8pjj6ahwQ8jEQBdCiB6ZksWYs"
+    },
+    {
+      "at": "2026-11-14T23:54:14.917Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3xjSxQa4kx1zBrd7ygRY4wptNnpFAQBjKJ8dWAv6cV6jDHHiWHr5fHafgFghRx5XBgDAMhvFuGgBbAGtJ4aaheCg"
+    },
+    {
+      "at": "2026-11-14T23:54:44.918Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "4oyCkTQq6ZxUE4fWNMfZGvQSQeAsdaUWcFcZ9FaR2yMNk4xsELj42Qyvco1WXRwAhBQPZgf9TL1biZ9mf3EBvu1w"
+    },
+    {
+      "at": "2026-11-15T00:02:59.934Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "KqUApjU49N6D9ZmP7eZkcqfSH5NrQpQcKJb8K24ZVqnpcNiJ7LnTgJQZhkQtJLbCWZA6aRqt95hzVMuVd5gYpxu"
+    },
+    {
+      "at": "2026-11-15T02:35:15.367Z",
+      "sourceName": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "3QxfCVTN9y9enmjtXiB24xv5bN3g73ZApYCfrZ1Vxoja5qHg4rSs3JdTV58SjYPHrmngi5CpTZdxDP2Xyt7DoZzh"
+    },
+    {
+      "at": "2026-11-15T09:17:16.353Z",
+      "sourceName": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "signaturesFound": 1,
+      "signaturesProcessed": 0,
+      "signaturesQuarantined": 0,
+      "cursor": "2AzTGQbiv1EgCi7qwBv3vXqifa7BHtvP3RhWd8sGpH8jw86767P1ciHb2aZRcDqSAne8YzFDBVSLF24VzmvBqrG4"
+    }
+  ],
+  "coverage": {
+    "primary": {
+      "fullMs": 0,
+      "partialMs": 0,
+      "downtimeMs": 86391962,
+      "unknownMs": 0,
+      "targetMs": {},
+      "targetCountAtEnd": 0,
+      "fullCoverageProven": false,
+      "stateAtStart": {
+        "connected": null,
+        "targetsKnown": false,
+        "targetCount": 0
+      },
+      "stateAtEnd": {
+        "connected": false,
+        "targetsKnown": true,
+        "targetCount": 0
+      }
+    },
+    "fallback": {
+      "fullMs": 83771430,
+      "partialMs": 0,
+      "downtimeMs": 3235,
+      "unknownMs": 2617297,
+      "targetMs": {
+        "candidate_4rt": 83771430,
+        "sniper_7ufmve": 83771430,
+        "kaaox": 83771430
+      },
+      "targetCountAtEnd": 3,
+      "fullCoverageProven": true,
+      "stateAtStart": {
+        "connected": null,
+        "targetsKnown": false,
+        "targetCount": 0
+      },
+      "stateAtEnd": {
+        "connected": true,
+        "targetsKnown": true,
+        "targetCount": 3
+      }
+    }
+  },
+  "health": {
+    "samples": 1440,
+    "firstAt": 1794647907718,
+    "lastAt": 1794734248511,
+    "wsErrors": {
+      "first": 1129,
+      "last": 4007,
+      "delta": 2878,
+      "resets": 0
+    },
+    "dataGapCount": {
+      "first": 0,
+      "last": 0,
+      "delta": 0,
+      "resets": 3
+    },
+    "rpcErrors": {
+      "first": 0,
+      "last": 4,
+      "delta": 4,
+      "resets": 0
+    },
+    "latest": {
+      "launchFollow": {
+        "type": "heartbeat",
+        "wsSignatures": 0,
+        "confirmedSignatures": 0,
+        "launches": 0,
+        "missed": 0,
+        "wsErrors": 4007,
+        "issues": [],
+        "unresolvedWs": 0,
+        "lastHeartbeatAtMs": 1794734247874,
+        "rpc": {
+          "requests": 4,
+          "errors": 4,
+          "rateLimited": 4,
+          "budgetRejected": 0,
+          "totalMs": 662,
+          "methods": {
+            "getAccountInfo": 4
+          },
+          "latencyMs": [
+            509,
+            53,
+            77,
+            23
+          ]
+        },
+        "dataGapCount": 0,
+        "activity": "IDLE_VERIFIED_BY_BACKFILL",
+        "lastId": 114586,
+        "state": "HEALTHY",
+        "lastReplyAtMs": 1794734247878,
+        "pending": 0
+      },
+      "websocketChannels": [
+        {
+          "name": "primary",
+          "connected": false,
+          "subscriptions": 0
+        },
+        {
+          "name": "fallback",
+          "connected": true,
+          "subscriptions": 3
+        }
+      ]
+    }
+  },
+  "targets": [
+    {
+      "name": "candidate_4rt",
+      "wallet": "4rtj38LLrKdfMLuqUtwPf76ZxxMaschfaD7pEv8UKTbG",
+      "lastWsMessageAt": null,
+      "cursor": "3ddxKCwNZHwUfGuM6RsxwZf2oqztwnky3q8fokUMGJkz2f8aZQkaN3zas5PrzgmcYEUfUZweAF6s2MrMqrApdM8q",
+      "observedInWindow": false
+    },
+    {
+      "name": "sniper_7ufmve",
+      "wallet": "7ufmve7ZSFCzuNcKRunYrGtyb2Ka1MXzkWwf7jZhVsmL",
+      "lastWsMessageAt": "2026-11-15T02:35:09.950Z",
+      "cursor": "3QxfCVTN9y9enmjtXiB24xv5bN3g73ZApYCfrZ1Vxoja5qHg4rSs3JdTV58SjYPHrmngi5CpTZdxDP2Xyt7DoZzh",
+      "observedInWindow": true
+    },
+    {
+      "name": "kaaox",
+      "wallet": "3j5c4aD1aznxQXJ3DWw1b7UD8kKuaqXVbpaVeWPR83TG",
+      "lastWsMessageAt": "2026-11-15T09:17:10.236Z",
+      "cursor": "2AzTGQbiv1EgCi7qwBv3vXqifa7BHtvP3RhWd8sGpH8jw86767P1ciHb2aZRcDqSAne8YzFDBVSLF24VzmvBqrG4",
+      "observedInWindow": true
+    }
+  ],
+  "diagnosis": {
+    "wsErrorsAreCumulative": true,
+    "primaryClose1006": true,
+    "heartbeatTimeouts": 0,
+    "subscribeTimeouts": 0,
+    "subscriptionErrors": 0,
+    "fallbackHasThreeSubscriptions": true,
+    "noMessagesCouldBeInactivity": false
+  }
+}

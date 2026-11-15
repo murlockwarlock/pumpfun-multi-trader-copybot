@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-15T09:15:54.464206Z",
+  "window": { "since": "2026-11-14T09:15:53Z", "until": "2026-11-15T09:15:53Z" },
+  "readOnly": true,
+  "rpcEndpoints": ["execution", "fallback"],
+  "limitation": "Both configured HTTP endpoints returned HTTP_429 for every getTransaction batch. No finalized result was accepted and no missing opportunity was inferred.",
+  "wallets": {
+    "candidate_4rt": { "observedSignatures": 0, "wsOnTime": 0, "backfillOrRestart": 0, "ambiguous": 0, "finalized": null, "status": "UNPROVEN_NO_OBSERVATIONS" },
+    "sniper_7ufmve": { "observedSignatures": 137, "wsOnTime": 38, "backfillOrRestart": 0, "ambiguous": 99, "finalized": null, "rpcErrors": { "execution:HTTP_429": 137, "fallback:HTTP_429": 137 }, "status": "UNKNOWN_FINALITY_AND_DELIVERY_FOR_99" },
+    "kaaox": { "observedSignatures": 6, "wsOnTime": 6, "backfillOrRestart": 0, "ambiguous": 0, "finalized": null, "rpcErrors": { "execution:HTTP_429": 6, "fallback:HTTP_429": 6 }, "status": "UNKNOWN_FINALITY" }
+  },
+  "unobservedFinalizedSignatures": "NOT_CLASSIFIED: finalized catalog could not be fetched without a non-rate-limited RPC source"
+}
